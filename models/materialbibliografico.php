@@ -38,7 +38,6 @@ class MaterialBibliografico {
         $this->materias = trim($materias);
     }
 
-    // HU03: Guardar nuevo registro bibliográfico
     public function guardar(): bool {
         $pdo = ConexionBD::obtenerConexion();
         $sql = "INSERT INTO materiales_bibliograficos 
@@ -57,7 +56,6 @@ class MaterialBibliografico {
         ]);
     }
 
-    // HU04: Buscar por título, autor o ISBN incluyendo conteo de ejemplares
     public static function buscar(string $criterio = ''): array {
         $pdo = ConexionBD::obtenerConexion();
         $sql = "SELECT m.*, 
@@ -75,7 +73,6 @@ class MaterialBibliografico {
         return $stmt->fetchAll();
     }
 
-    // HU04: Eliminar registro verificando que no tenga ejemplares activos asociados
     public static function eliminar(int $idMaterial): bool {
         $pdo = ConexionBD::obtenerConexion();
         $check = $pdo->prepare("SELECT COUNT(*) FROM ejemplares WHERE id_material = :id");

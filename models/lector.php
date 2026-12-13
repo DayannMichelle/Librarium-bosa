@@ -34,12 +34,10 @@ class Lector extends Persona {
         $this->estado = $estado;
     }
 
-    // Implementación polimórfica heredada de Persona
     public function obtenerRolDescriptivo(): string {
         return "Usuario de Biblioteca ({$this->tipoUsuario}) - Grado/Área: {$this->gradoArea}";
     }
 
-    // HU06: Registrar un nuevo estudiante o docente en la biblioteca
     public function registrar(): bool {
         $pdo = ConexionBD::obtenerConexion();
         $sql = "INSERT INTO lectores (nombres, apellidos, documento, tipo_usuario, grado_area, correo, telefono, estado)
@@ -57,7 +55,6 @@ class Lector extends Persona {
         ]);
     }
 
-    // HU06: Buscar usuarios por nombre, apellido o documento con conteo de préstamos activos
     public static function buscar(string $criterio = ''): array {
         $pdo = ConexionBD::obtenerConexion();
         $sql = "SELECT l.*, 
@@ -87,7 +84,6 @@ class Lector extends Persona {
         $stmt->execute([':id' => $idLector]);
         return $stmt->fetchAll();
     }
-        // Autenticación de Estudiante
     public static function iniciarSesion(string $correo, string $passwordPlano): ?array {
         $pdo = ConexionBD::obtenerConexion();
         $stmt = $pdo->prepare("SELECT * FROM lectores WHERE correo = :correo AND estado = 'Activo' LIMIT 1");

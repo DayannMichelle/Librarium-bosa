@@ -36,7 +36,6 @@ class UsuarioSistema extends Persona {
         return null;
     }
 
-    // HU13: Registrar nuevo usuario administrativo con password_hash()
     public function registrar(string $passwordPlano): bool {
         $pdo = ConexionBD::obtenerConexion();
         $hash = password_hash($passwordPlano, PASSWORD_BCRYPT);

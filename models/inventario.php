@@ -11,7 +11,6 @@ class Inventario {
         return (int)$pdo->lastInsertId();
     }
 
-    // HU11: Escanear código de barras y confrontar en tiempo real contra catálogo
     public function escanearYConfrontar(int $idJornada, string $codigoBarras): array {
         $pdo = ConexionBD::obtenerConexion();
         $codigo = strtoupper(trim($codigoBarras));
@@ -50,7 +49,6 @@ class Inventario {
         ];
     }
 
-    // HU11: Obtener resumen de confrontación (Encontrados, Faltantes, No registrados, Con novedades)
     public function obtenerResumenConfrontacion(int $idJornada): array {
         $pdo = ConexionBD::obtenerConexion();
         $totalCatalogo = (int)$pdo->query("SELECT COUNT(*) FROM ejemplares")->fetchColumn();

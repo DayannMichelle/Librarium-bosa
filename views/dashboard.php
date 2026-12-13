@@ -220,7 +220,7 @@ $jornadas = $pdo->query("SELECT * FROM jornadas_inventario ORDER BY id_jornada D
 
             <?php if ($modulo === 'usuarios'): ?>
                 <section class="seccion">
-                    <h3>Creación de Usuarios de Biblioteca (Estudiantes y Docentes - HU06)</h3>
+                    <h3>Creación de Usuarios de Biblioteca</h3>
                     <form method="POST" action="?modulo=usuarios" class="grid-form">
                         <input type="hidden" name="accion" value="registrar_lector">
                         <input type="text" name="nombres" placeholder="Nombres *" required>
@@ -270,7 +270,7 @@ $jornadas = $pdo->query("SELECT * FROM jornadas_inventario ORDER BY id_jornada D
 
             <?php if ($modulo === 'dashboard' || $modulo === 'catalogacion'): ?>
             <section class="seccion">
-                <h3>Catalogación Grado 1 – Registrar Nuevo Material (HU03)</h3>
+                <h3>Catalogación Grado 1 – Registrar Nuevo Material</h3>
                 <form method="POST" action="?modulo=catalogacion" class="grid-form">
                     <input type="hidden" name="accion" value="registrar_libro">
                     <input type="text" name="titulo" placeholder="Título de la obra *" required>
@@ -318,7 +318,7 @@ $jornadas = $pdo->query("SELECT * FROM jornadas_inventario ORDER BY id_jornada D
 
             <?php if ($modulo === 'ejemplares'): ?>
             <section class="seccion">
-                <h3>Alta de Ejemplares Físicos por Lote (HU05)</h3>
+                <h3>Alta de Ejemplares Físicos por Lote</h3>
                 <form method="POST" action="?modulo=ejemplares" class="grid-form">
                     <input type="hidden" name="accion" value="registrar_ejemplares">
                     <select name="id_material" required>
@@ -351,7 +351,7 @@ $jornadas = $pdo->query("SELECT * FROM jornadas_inventario ORDER BY id_jornada D
             <?php endif; ?>
                         <?php if ($modulo === 'circulacion'): ?>
             <section class="seccion">
-                <h3>Registrar Nuevo Préstamo (HU07)</h3>
+                <h3>Registrar Nuevo Préstamo</h3>
                 <form method="POST" action="?modulo=circulacion" class="grid-form">
                     <input type="hidden" name="accion" value="registrar_prestamo">
                     <select name="id_ejemplar" required>
@@ -372,7 +372,7 @@ $jornadas = $pdo->query("SELECT * FROM jornadas_inventario ORDER BY id_jornada D
             </section>
 
             <section class="seccion">
-                <h3>Gestión de Préstamos Activos: Devoluciones (HU08) y Renovaciones (HU09)</h3>
+                <h3>Gestión de Préstamos Activos: Devoluciones y Renovaciones</h3>
                 <table>
                     <thead>
                         <tr><th>Código</th><th>Libro</th><th>Lector</th><th>Vencimiento</th><th>Devolución (Estado y Novedad)</th><th>Renovar</th></tr>
@@ -417,7 +417,7 @@ $jornadas = $pdo->query("SELECT * FROM jornadas_inventario ORDER BY id_jornada D
 
             <?php if ($modulo === 'inventario'): ?>
             <section class="seccion">
-                <h3>Iniciar Jornada de Inventario Físico (HU10)</h3>
+                <h3>Iniciar Jornada de Inventario Físico</h3>
                 <form method="POST" action="?modulo=inventario" class="grid-form">
                     <input type="hidden" name="accion" value="iniciar_jornada">
                     <input type="text" name="nombre_periodo" placeholder="Nombre de la jornada (Ej: Inventario 2026-2)" required>
@@ -425,7 +425,7 @@ $jornadas = $pdo->query("SELECT * FROM jornadas_inventario ORDER BY id_jornada D
                 </form>
             </section>
             <section class="seccion">
-                <h3>Escaneo y Confrontación Física de Ejemplares (HU11)</h3>
+                <h3>Escaneo y Confrontación Física de Ejemplares</h3>
                 <form method="POST" action="?modulo=inventario" class="grid-form">
                     <input type="hidden" name="accion" value="escanear_codigo">
                     <select name="id_jornada" required>

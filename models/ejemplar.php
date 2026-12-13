@@ -15,7 +15,6 @@ class Ejemplar {
         $this->estado = $estado;
     }
 
-    // HU05: Registrar múltiples ejemplares físicos con códigos correlativos únicos
     public static function registrarLote(int $idMaterial, int $cantidad, string $codigoInicial, string $ubicacion, string $estado = 'Disponible'): int {
         $pdo = ConexionBD::obtenerConexion();
         preg_match('/^([A-Za-z\-]+)(\d+)$/', $codigoInicial, $partes);

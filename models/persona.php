@@ -20,6 +20,5 @@ abstract class Persona {
         return $this->correo;
     }
 
-    // Método polimórfico obligatorio en las clases hijas
     abstract public function obtenerRolDescriptivo(): string;
 }

@@ -1,7 +1,6 @@
 CREATE DATABASE IF NOT EXISTS librarium_bosa CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE librarium_bosa;
 
--- Usuarios del sistema (Administrador / Bibliotecario) - HU01, HU13
 CREATE TABLE usuarios_sistema (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nombre_completo VARCHAR(120) NOT NULL,
@@ -12,7 +11,6 @@ CREATE TABLE usuarios_sistema (
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Usuarios de la biblioteca (Estudiantes / Docentes) - HU06
 CREATE TABLE lectores (
     id_lector INT AUTO_INCREMENT PRIMARY KEY,
     nombres VARCHAR(80) NOT NULL,
@@ -25,7 +23,6 @@ CREATE TABLE lectores (
     estado ENUM('Activo', 'Sancionado') DEFAULT 'Activo'
 );
 
--- Títulos bibliográficos (Catalogación Grado 1) - HU03, HU04
 CREATE TABLE materiales_bibliograficos (
     id_material INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(200) NOT NULL,
@@ -39,7 +36,6 @@ CREATE TABLE materiales_bibliograficos (
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Ejemplares físicos individuales - HU05
 CREATE TABLE ejemplares (
     id_ejemplar INT AUTO_INCREMENT PRIMARY KEY,
     id_material INT NOT NULL,
@@ -49,7 +45,6 @@ CREATE TABLE ejemplares (
     FOREIGN KEY (id_material) REFERENCES materiales_bibliograficos(id_material) ON DELETE RESTRICT
 );
 
--- Circulación (Préstamos, Devoluciones y Renovaciones) - HU07, HU08, HU09
 CREATE TABLE prestamos (
     id_prestamo INT AUTO_INCREMENT PRIMARY KEY,
     id_ejemplar INT NOT NULL,
@@ -66,7 +61,6 @@ CREATE TABLE prestamos (
     FOREIGN KEY (id_bibliotecario) REFERENCES usuarios_sistema(id_usuario)
 );
 
--- Jornadas de Inventario y Confrontación Física - HU10, HU11
 CREATE TABLE jornadas_inventario (
     id_jornada INT AUTO_INCREMENT PRIMARY KEY,
     nombre_periodo VARCHAR(100) NOT NULL,

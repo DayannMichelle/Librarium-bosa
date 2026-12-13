@@ -6,13 +6,12 @@ class Circulacion {
     private const MAX_PRESTAMOS_ESTUDIANTE = 3;
     private const MAX_RENOVACIONES = 1;
 
-    // HU07: Registrar nuevo préstamo validando disponibilidad y límite del lector
     public function registrarPrestamo(int $idEjemplar, int $idLector, int $idBibliotecario, int $diasPrestamo = 14): bool {
         $pdo = ConexionBD::obtenerConexion();
         try {
             $pdo->beginTransaction();
 
-            // 1. Verificar que el ejemplar esté 'Disponible'
+
             $stmtEj = $pdo->prepare("SELECT estado FROM ejemplares WHERE id_ejemplar = :id FOR UPDATE");
             $stmtEj->execute([':id' => $idEjemplar]);
             $estadoEjemplar = $stmtEj->fetchColumn();
@@ -21,14 +20,12 @@ class Circulacion {
                 throw new RuntimeException("El ejemplar no está disponible (Estado actual: {$estadoEjemplar}).");
             }
 
-            // 2. Verificar préstamos activos del lector
             $stmtCount = $pdo->prepare("SELECT COUNT(*) FROM prestamos WHERE id_lector = :lector AND estado_prestamo = 'Activo'");
             $stmtCount->execute([':lector' => $idLector]);
             if ((int)$stmtCount->fetchColumn() >= self::MAX_PRESTAMOS_ESTUDIANTE) {
                 throw new RuntimeException("El usuario alcanzó el límite máximo de préstamos simultáneos.");
             }
 
-            // 3. Insertar préstamo y actualizar ejemplar a 'Prestado'
             $hoy = date('Y-m-d');
             $vencimiento = date('Y-m-d', strtotime("+{$diasPrestamo} days"));
 
@@ -53,7 +50,6 @@ class Circulacion {
         }
     }
 
-    // HU08: Registrar devolución y actualizar estado físico del ejemplar
     public function registrarDevolucion(int $idPrestamo, string $estadoFisico = 'Disponible', string $observacion = 'Buen estado'): bool {
         $pdo = ConexionBD::obtenerConexion();
         try {
@@ -85,7 +81,6 @@ class Circulacion {
         }
     }
 
-    // HU09: Renovar préstamo si no está vencido y no supera el máximo de renovaciones
     public function renovarPrestamo(int $idPrestamo, int $diasExtension = 14): bool {
         $pdo = ConexionBD::obtenerConexion();
         $stmt = $pdo->prepare("SELECT fecha_prevista_devolucion, renovaciones, estado_prestamo FROM prestamos WHERE id_prestamo = :id");
