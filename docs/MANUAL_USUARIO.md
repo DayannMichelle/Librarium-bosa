@@ -3,7 +3,7 @@
 
 **Sistema:** Librarium – Gestión Bibliotecaria Escolar (Localidad de Bosa, Bogotá D.C.)  
 **Dirigido a:** Administradores, Bibliotecarios y Estudiantes  
-**Acceso Web:** [https://azurewebsites.net](https://azurewebsites.net)
+**Acceso Web:** https://librariumbosa-duh3hrf7bsaac0gp.chilecentral-01.azurewebsites.net/index.php
 
 ---
 
