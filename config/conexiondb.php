@@ -32,6 +32,7 @@ class ConexionBD {
             ];
 
             if ($host !== 'localhost') {
+                $opciones[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
                 $opciones[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
             }
 
